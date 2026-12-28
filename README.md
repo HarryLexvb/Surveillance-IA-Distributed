@@ -1,375 +1,913 @@
-# Reconocimiento de objetos en videovigilancia y almacenamiento en sistema distribuido
+<div align="center">
+  <img src="Images/logo.svg" alt="Surveillance AI Distributed" width="220">
+  <h1>Surveillance AI Distributed</h1>
+  <p>Sistema de reconocimiento de objetos en videos de vigilancia mediante inteligencia artificial y almacenamiento distribuido.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python">
+    <img src="https://img.shields.io/badge/React-frontend-149ECA?logo=react&amp;logoColor=white" alt="React">
+    <img src="https://img.shields.io/badge/Node.js-22.13%2B-339933?logo=nodedotjs&amp;logoColor=white" alt="Node.js">
+    <img src="https://img.shields.io/badge/FastAPI-REST_API-009688?logo=fastapi&amp;logoColor=white" alt="FastAPI">
+    <img src="https://img.shields.io/badge/YOLOv8-detection-00A4EF" alt="YOLOv8">
+    <img src="https://img.shields.io/badge/Apache_Hive-Big_Data-FDEE21?logo=apachehive&amp;logoColor=black" alt="Apache Hive">
+    <img src="https://img.shields.io/badge/AWS-EMR-FF9900" alt="Amazon EMR">
+  </p>
+  <p>
+    <a href="#características">Características</a> ·
+    <a href="#capturas-de-pantalla">Capturas</a> ·
+    <a href="#instalación">Instalación</a> ·
+    <a href="#uso">Uso</a> ·
+    <a href="#arquitectura">Arquitectura</a> ·
+    <a href="#pruebas">Pruebas</a> ·
+    <a href="#seguridad-y-límites">Seguridad</a> ·
+    <a href="#contribuidores">Contribuidores</a>
+  </p>
+</div>
 
-![Surveillance AI Distributed](Images/logo.svg)
+Surveillance AI Distributed es un proyecto que integra inteligencia artificial, procesamiento de video y almacenamiento distribuido para el análisis de objetos presentes en videos de vigilancia.
 
-Este proyecto integra inteligencia artificial con almacenamiento distribuido para videovigilancia. Utiliza YOLO para detección de objetos y algoritmos para extraer características. Los datos se gestionan en un clúster con Hive sobre HDFS, permitiendo búsquedas eficientes de objetos similares. Incluye una plataforma web y una API REST para análisis y visualización.
+El sistema utiliza YOLO para la detección de objetos, algoritmos de análisis de movimiento y modelos de lenguaje para generar descripciones del entorno.
 
-> **Aviso de seguridad.** El historial anterior de este repositorio contenia malware que se ejecutaba al
-> iniciar la API, el backend o `npm start` / `npm run build`. Esta version parte de un historial nuevo. Si
-> clonaste o ejecutaste la version anterior: no la vuelvas a abrir, revisa el equipo y cambia las
-> credenciales que hubiera en el (GitHub, AWS, OpenAI, claves SSH, billeteras).
+La información estructurada puede almacenarse y consultarse mediante Apache Hive sobre HDFS en un clúster de Amazon EMR.
 
-## Tabla de Contenidos
+El proyecto incluye una plataforma web desarrollada con React, un backend Express y una API REST desarrollada con FastAPI.
 
-1. [Características Principales](#características-principales)
-2. [Requisitos Previos](#requisitos-previos)
-3. [Estructura del Proyecto](#estructura-del-proyecto)
-4. [Guía de Instalación](#guía-de-instalación)
-5. [Uso](#uso)
-6. [Arquitectura](#arquitectura)
-7. [Seguridad y limites](#seguridad-y-limites)
-8. [Datos de ejemplo](#datos-de-ejemplo)
-9. [Estado de las pruebas](#estado-de-las-pruebas)
-10. [Contribuidores, autoria y licencia](#contribuidores-autoria-y-licencia)
+> [!CAUTION]
+> El historial anterior del repositorio contenía código malicioso que se ejecutaba al iniciar la API, el backend o los comandos `npm start` y `npm run build`. La versión actual parte de un historial nuevo. No abras ni ejecutes clones anteriores. Si ejecutaste la versión afectada, revisa el equipo y revoca o rota las credenciales que pudieran haber quedado expuestas desde un dispositivo confiable.
 
+> [!WARNING]
+> Las pruebas de la versión actual utilizan servicios y respuestas simuladas. No se ha validado nuevamente el flujo completo contra Amazon EMR, Hive, OpenAI ni el modelo YOLO real.
 
-## Características Principales
-- Detección precisa: Identificación de objetos y extracción de características clave en los videos mediante modelos de IA como YOLO.
-- Almacenamiento escalable: Gestión eficiente de grandes volúmenes de datos estructurados utilizando Hive sobre HDFS en un clúster distribuido.
-- Plataforma web intuitiva: Interfaz para cargar videos, analizar objetos detectados y gestionar resultados de análisis.
-- Integración API: Acceso programático para consultar y gestionar datos a través de una API RESTful en el cluster.
+## Características
 
-## Requisitos Previos
+| Funcionalidad | Descripción |
+| --- | --- |
+| Análisis de video | Procesamiento de videos mediante algoritmos de detección de movimiento. |
+| Detección de objetos | Identificación de objetos mediante YOLOv8. |
+| Extracción de características | Obtención de atributos como categoría, color y proximidad. |
+| Análisis del entorno | Generación de descripciones mediante un modelo de lenguaje. |
+| Plataforma web | Interfaz para cargar videos, revisar detecciones y configurar consultas. |
+| Consultas estructuradas | Búsqueda por entorno, objeto, atributos y prioridad de objetos. |
+| Almacenamiento distribuido | Gestión y consulta de datos mediante Apache Hive sobre HDFS. |
+| API REST | Acceso programático a las operaciones de consulta. |
+| Integración con AWS | Arquitectura diseñada para un clúster Amazon EMR. |
+| Validación de entradas | Restricciones sobre archivos, solicitudes y parámetros de consulta. |
 
-- Node.js 22.13 o superior (serie 22) o 24 en adelante. Python 3.10 o superior para la API y 3.12 o superior
-  para el analisis de video.
-- API (`API_cluster/requirements.txt`): FastAPI, Uvicorn, Pydantic, PyHive, Thrift.
-- Analisis de video (`web_platform/backend/python/requirements.txt`, tambien para `AI_cluster/`): OpenAI,
-  python-dotenv, OpenCV, NumPy, Ultralytics YOLO (licencia AGPL-3.0).
-- Un cluster Amazon EMR con Hive sobre HDFS.
+El sistema permite consultar información estructurada sobre objetos y escenarios sin depender exclusivamente de la revisión manual de los videos.
 
-## Estructura del Proyecto
+## Capturas de pantalla
 
-- `AI_cluster/`: scripts de deteccion (YOLO, movimiento, LLM) y generadores de CSV y SQL.
-- `API_cluster/`: API FastAPI que consulta Hive (`main.py`, `app/`).
-- `data_cluster/`: datos sinteticos (`data_sd/`), `querys.sql` y `deploy_hive.py`.
-- `web_platform/`: frontend React con Vite (`src/`) y backend Express (`backend/`).
-- `tests/`: pruebas de la API y de regresion contra los cargadores retirados.
+Las siguientes capturas se generaron utilizando la interfaz real en un entorno local, con videos y detecciones sintéticas y servicios de análisis y API simulados.
 
-## Guia de Instalacion
+**No representan resultados reales obtenidos de YOLO, OpenAI o Hive.**
+
+### Carga de videos
+
+<table>
+  <tr>
+    <th width="50%">Selección de archivo</th>
+    <th width="50%">Video disponible</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="Images/1_1_SubirVideo.png" alt="Interfaz de carga de videos" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <img src="Images/1_3_VideoEnSistema.png" alt="Listado de videos disponibles" width="100%">
+    </td>
+  </tr>
+</table>
+
+### Análisis de video
+
+<table>
+  <tr>
+    <th width="50%">Inicio del escaneo</th>
+    <th width="50%">Escaneo en progreso</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="Images/2_1_BotonScan.png" alt="Botón para iniciar el análisis" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <img src="Images/2_2_Escaneando.png" alt="Proceso de análisis simulado" width="100%">
+    </td>
+  </tr>
+</table>
+
+### Resultados del análisis
+
+<table>
+  <tr>
+    <th width="50%">Resultados del escaneo</th>
+    <th width="50%">Información estructurada</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="Images/3_1_InformacionEscaneoIA.png" alt="Resultados sintéticos del análisis" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <img src="Images/3_1_InformacionEscaneoTabla.png" alt="Tabla de información detectada" width="100%">
+    </td>
+  </tr>
+</table>
+
+### Visualización de objetos
+
+<table>
+  <tr>
+    <th width="50%">Tabla general</th>
+    <th width="50%">Detalle de objetos</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="Images/4_1_InformacionTABLA.png" alt="Tabla general de objetos detectados" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <img src="Images/4_2_InformacionTABLA.png" alt="Detalle de objetos y atributos" width="100%">
+    </td>
+  </tr>
+</table>
+
+### Resultados de una consulta
+
+<p align="center">
+  <img src="Images/6_1_ResultadConsulta.png" alt="Resultados simulados de una consulta" width="100%">
+</p>
+
+El recorrido completo de las capturas originales se encuentra en el [tutorial histórico](#tutorial-histórico).
+
+## Tecnologías
+
+| Componente | Tecnología |
+| --- | --- |
+| Frontend | React, Vite |
+| Backend web | Node.js, Express |
+| API REST | Python, FastAPI, Uvicorn |
+| Validación de datos | Pydantic |
+| Detección de objetos | Ultralytics YOLOv8 |
+| Procesamiento de video | OpenCV |
+| Procesamiento numérico | NumPy |
+| Análisis mediante LLM | OpenAI API |
+| Almacenamiento distribuido | Apache Hadoop, HDFS |
+| Consultas de datos | Apache Hive |
+| Conexión con Hive | PyHive, Thrift |
+| Infraestructura | Amazon EMR |
+| Configuración | Variables de entorno, python-dotenv |
+| Pruebas de Python | pytest |
+| Gestión de dependencias frontend | npm |
+
+## Instalación
+
+### Requisitos previos
+
+- Git.
+- Node.js 22.13 o superior dentro de la serie 22, o Node.js 24 en adelante.
+- Python 3.10 o superior para la API FastAPI.
+- Python 3.12 o superior para el análisis de video.
+- Un clúster Amazon EMR con Hive y HDFS para las consultas distribuidas.
+- Acceso SSH autorizado al nodo maestro.
+- Una clave de OpenAI para las operaciones de análisis que utilizan el modelo de lenguaje.
+
+Las dependencias de Python se encuentran en:
+
+| Archivo | Propósito |
+| --- | --- |
+| `API_cluster/requirements.txt` | Dependencias de la API FastAPI. |
+| `API_cluster/requirements-dev.txt` | Dependencias de desarrollo y pruebas de la API. |
+| `web_platform/backend/python/requirements.txt` | Dependencias del análisis de video. |
+
+Las dependencias de análisis de video también se utilizan en `AI_cluster/`.
 
 ### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/HarryLexvb/Surveillance-IA-Distributed.git
+cd Surveillance-IA-Distributed
 ```
 
-### 2. Crear el cluster en AWS
+Utiliza únicamente la versión reconstruida del repositorio. No reutilices un clon anterior afectado por el incidente de seguridad.
 
-Crea un cluster de Amazon EMR con Hive y HDFS. No abras los puertos de Hive (10000) ni de la API (1234)
-a Internet.
+### 2. Configurar el clúster Amazon EMR
 
-![Herramientas](Images/NameApplications.png)
-![Configuracion de cluster](Images/Clusterconfiguration.png)
-![Roles](Images/IdentityAccessManagement.png)
+Crea un clúster Amazon EMR con Apache Hive y HDFS.
 
-### 3. Subir la API y los datos al nodo maestro
+<details>
+  <summary><strong>Ver capturas ilustrativas de la configuración del clúster</strong></summary>
+
+  ### Aplicaciones del clúster
+
+  ![Selección de aplicaciones para Amazon EMR](Images/NameApplications.png)
+
+  ### Configuración de instancias
+
+  ![Configuración del clúster Amazon EMR](Images/Clusterconfiguration.png)
+
+  ### Roles y permisos
+
+  ![Configuración de roles y permisos IAM](Images/IdentityAccessManagement.png)
+
+</details>
+
+> [!IMPORTANT]
+> No expongas directamente a Internet el puerto de Hive (`10000`) ni el puerto de la API (`1234`).
+
+### 3. Transferir la API y los datos al nodo maestro
+
+Desde la carpeta raíz del repositorio, utiliza SCP:
 
 ```bash
-scp -i "<ruta_a_tu_llave.pem>" -r API_cluster data_cluster <usuario>@<host>:<ruta_destino>
+scp -i "<ruta_a_tu_llave.pem>" -r API_cluster data_cluster "<usuario>@<host>:<ruta_destino>"
 ```
 
-### 4. Instalar la API
+Sustituye los valores entre `< >` por los datos correspondientes a tu infraestructura.
+
+### 4. Instalar las dependencias de la API
+
+Desde la ubicación correspondiente en el nodo maestro:
 
 ```bash
 cd API_cluster
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ### 5. Crear las tablas en Hive
 
-Revisa las rutas de `LOAD DATA` en `data_cluster/querys.sql` y ejecutalo desde la CLI de Hive:
+Revisa las rutas utilizadas en las instrucciones `LOAD DATA` del archivo:
+
+```text
+data_cluster/querys.sql
+```
+
+Ejecuta el archivo desde la CLI de Hive, ajustando la ruta a la ubicación real:
 
 ```sql
 source /home/ec2-user/data_cluster/querys.sql;
 ```
 
+Los datos generados por `AI_cluster/` deben transferirse y cargarse explícitamente en el clúster.
+
+El análisis de video no realiza automáticamente esta carga en Hive.
+
 ### 6. Iniciar la API
 
-La API escucha en `127.0.0.1:1234`. Las variables se leen del entorno (lista en `API_cluster/.env.example`;
-la API no carga archivos `.env`).
+Desde `API_cluster/`:
 
 ```bash
 ./start.sh
 ```
 
-La forma recomendada de usarla desde otro equipo es un tunel SSH, sin abrir puertos:
+La API escucha por defecto en:
 
-```bash
-ssh -i "<ruta_a_tu_llave.pem>" -L 1234:127.0.0.1:1234 <usuario>@<host>
+```text
+127.0.0.1:1234
 ```
 
-Para exponerla en la red se exigen `API_HOST`, `API_KEY` (32 caracteres aleatorios o mas), `SSL_CERTFILE`,
-`SSL_KEYFILE` y agregar el nombre publico a `API_ALLOWED_HOSTS`. Sin `API_KEY` solo se atiende a loopback.
-Si pones un proxy inverso delante, define siempre `API_KEY`: detras del proxy todo cliente parece local.
+La configuración se obtiene de las variables de entorno documentadas en:
 
-### 7. Levantar la plataforma web
+```text
+API_cluster/.env.example
+```
 
-1. Copia `web_platform/backend/.env.example` a `web_platform/backend/.env` y ajusta `API_URL`
-   (https, o http solo para loopback) y `API_KEY` si la API la exige.
-2. Copia `web_platform/backend/python/.env.example` a `.env` en la misma carpeta y agrega `OPENAI_API_KEY`.
-3. Instala las dependencias:
+La API no carga automáticamente archivos `.env`.
 
-   ```bash
-   cd web_platform
-   pip install -r backend/python/requirements.txt
-   npm ci --ignore-scripts
-   ```
+### 7. Acceder a la API mediante SSH
 
-4. En una terminal `npm run server` (backend en `127.0.0.1:5000`) y en otra `npm start` (frontend en
-   `127.0.0.1:3000`). El backend solo escucha en loopback y no se debe publicar en la red.
+La opción recomendada para acceder desde otro equipo es utilizar un túnel SSH:
 
-El analisis envia un frame del video a OpenAI. La primera ejecucion de Ultralytics descarga el modelo
-`yolov8x-seg.pt` desde Internet.
+```bash
+ssh -i "<ruta_a_tu_llave.pem>" -L 1234:127.0.0.1:1234 "<usuario>@<host>"
+```
+
+Esto permite acceder desde el equipo local sin publicar directamente el puerto de la API en Internet.
+
+Para configuraciones de red distintas de loopback, la aplicación exige las siguientes variables:
+
+| Variable | Propósito |
+| --- | --- |
+| `API_HOST` | Dirección de escucha de la API. |
+| `API_KEY` | Clave de autenticación de al menos 32 caracteres aleatorios. |
+| `SSL_CERTFILE` | Archivo del certificado TLS. |
+| `SSL_KEYFILE` | Archivo de la clave privada TLS. |
+| `API_ALLOWED_HOSTS` | Nombres de host permitidos. |
+
+Sin `API_KEY`, la API únicamente atiende solicitudes locales.
+
+Si se utiliza un proxy inverso, debe configurarse siempre `API_KEY`, ya que las conexiones recibidas desde el proxy pueden parecer locales.
+
+### 8. Configurar la plataforma web
+
+Configura los siguientes archivos a partir de sus respectivas plantillas:
+
+| Archivo | Configuración |
+| --- | --- |
+| `web_platform/backend/.env` | URL de la API y credenciales de acceso, si son necesarias. |
+| `web_platform/backend/python/.env` | Credenciales para el análisis mediante OpenAI. |
+
+El archivo de configuración del backend contiene, entre otras, las siguientes variables:
+
+```text
+API_URL
+API_KEY
+```
+
+Utiliza HTTPS para conexiones remotas. HTTP debe limitarse a conexiones locales.
+
+El motor de análisis utiliza la variable:
+
+```text
+OPENAI_API_KEY
+```
+
+No incluyas credenciales reales en el repositorio.
+
+### 9. Instalar las dependencias de la plataforma web
+
+Desde la carpeta raíz del repositorio:
+
+```bash
+cd web_platform
+```
+
+Con un entorno Python 3.12 adecuado para el análisis de video:
+
+```bash
+python -m pip install -r backend/python/requirements.txt
+```
+
+Instala las dependencias de Node.js:
+
+```bash
+npm ci --ignore-scripts
+```
+
+### 10. Ejecutar la plataforma web
+
+En una primera terminal, desde `web_platform/`, inicia el backend:
+
+```bash
+npm run server
+```
+
+El backend escucha en:
+
+```text
+http://127.0.0.1:5000
+```
+
+En una segunda terminal, inicia el frontend:
+
+```bash
+npm start
+```
+
+Abre la plataforma web:
+
+[http://127.0.0.1:3000](http://127.0.0.1:3000)
+
+El backend Express está diseñado para ejecución local y no debe publicarse directamente en la red.
+
+> [!NOTE]
+> La primera ejecución de Ultralytics descarga el modelo `yolov8x-seg.pt`. El análisis mediante OpenAI envía un fotograma del video al proveedor externo.
 
 ## Uso
-> Las capturas son **ilustrativas**: se generaron con la interfaz real en local, un video y detecciones
-> sinteticas, y el analisis y la API **simulados**. No son resultados de YOLO, OpenAI ni Hive.
 
-Este sistema permite a los usuarios cargar videos de vigilancia, procesarlos mediante un modelo de Inteligencia Artificial para la detección de objetos y características, y luego realizar consultas sobre estos objetos para búsquedas en una base de datos distribuida. A continuación se describe el flujo de uso del sistema a través de la plataforma web.
+### 1. Cargar un video
 
-### 1. Subir un Video
-Una vez que el sistema esté corriendo (http://127.0.0.1:3000), se accederá a la plataforma web. El primer paso es subir un video que será analizado por el sistema. Para ello:
-- Haga clic en el botón azul con el texto "Upload Video" para seleccionar el archivo de video desde su dispositivo local.
+Desde la plataforma web:
 
-![1_1_SubirVideo](Images/1_1_SubirVideo.png)
+1. Selecciona **Upload Video**.
+2. Elige un archivo de video.
+3. Espera la finalización de la carga.
+4. Comprueba que el video aparezca en la lista de archivos disponibles.
 
-- Después de seleccionar el archivo, el sistema comenzará a cargar el video. Dependiendo del tamaño del video, el proceso puede tardar unos segundos mas.
+### 2. Ejecutar el análisis
 
-- Una vez que el video haya sido cargado exitosamente, aparecerá una alerta en el navegador indicando: "Video uploaded successfully".
+Selecciona **Scan Videos** para iniciar el procesamiento.
 
-- El video cargado aparecerá en el listado de videos disponibles dentro de la plataforma.
+Durante el análisis, la interfaz muestra el estado **Scanning...**.
 
-![1_1_SubirVideo](Images/1_3_VideoEnSistema.png)
+Cuando el proceso termina correctamente, la interfaz presenta la confirmación correspondiente.
 
-### 2. Escanear el Video
-Después de haber subido el video, el siguiente paso es iniciar el proceso de escaneo para la detección de objetos en el video. Para ello:
+### 3. Revisar las detecciones
 
-- Haga clic en el botón "Scan Videos" para iniciar el escaneo del video.
+La sección **Scan Results** muestra los videos procesados.
 
-![1_1_SubirVideo](Images/2_1_BotonScan.png)
+La tabla de información presenta:
 
-- El proceso de escaneo comenzará, y el texto del botón cambiará a "Scanning..." mientras la IA analiza el video. El tiempo de escaneo depende de la longitud del video.
+| Campo | Descripción |
+| --- | --- |
+| Video Name | Nombre del video analizado. |
+| Environment Type | Tipo de entorno identificado. |
+| Objects Detected | Objetos y características asociadas. |
 
-![1_1_SubirVideo](Images/2_2_Escaneando.png)
+Los detalles de las detecciones permiten consultar la información correspondiente a determinados segundos del video.
 
-- Una vez que el proceso de escaneo haya finalizado, se mostrará una alerta en el navegador indicando: "Scanning completed successfully".
+### 4. Configurar una consulta
 
-### 3. Resultados del Escaneo de la IA
-Tras completar el escaneo, los resultados de la detección de objetos por parte de la IA estarán disponibles en la interfaz de usuario. En la sección "Scan Results" se lista el identificador de cada video procesado.
+La sección **Make your Request** permite seleccionar diferentes criterios de búsqueda.
 
-![1_1_SubirVideo](Images/3_1_InformacionEscaneoIA.png)
+<details>
+  <summary><strong>Consulta por tipo de entorno</strong></summary>
 
-- Además, en la sección "Make your Request", aparecerá una nueva fila en la tabla con botones interactivos que permiten configurar consultas basadas en los objetos y atributos detectados.
+  Permite seleccionar un tipo de entorno como criterio de consulta.
 
-![1_1_SubirVideo](Images/3_1_InformacionEscaneoTabla.png)
+  ![Consulta por tipo de entorno](Images/5_1_ConsultaTIPO1.png)
 
-### 4. Visualización de la Tabla General
-La plataforma mantiene una tabla general que muestra información clave de cada video procesado. Esta tabla tiene tres columnas:
-1. Video Name: El nombre del video subido.
-2. Environment Type: El entorno donde se detectaron los objetos (por ejemplo, "plaza", "estacionamiento", etc).
-3. Objects Detected: Los objetos detectados en el video, junto con sus características como objeto, color y proximidad.
+</details>
 
-Al hacer clic en el botón "Segundo X" de cualquier fila, se desplegará una ventana con información detallada de los objetos detectados en ese segundo especificado, incluyendo las características y la proximidad de los mismos.
+<details>
+  <summary><strong>Consulta por objetos y atributos</strong></summary>
 
-![1_1_SubirVideo](Images/4_1_InformacionTABLA.png)
+  Permite seleccionar objetos y atributos disponibles, como color y proximidad.
 
-![1_1_SubirVideo](Images/4_2_InformacionTABLA.png)
+  ![Consulta por objeto y atributos](Images/5_2_ConsultaTIPO2.png)
 
-### 5. Realizar Consultas
-Los usuarios pueden realizar consultas sobre los objetos detectados en los videos subidos, filtrando por diferentes criterios. Los elementos de la tabla, como Environment Type y Objects Detected, son botones interactivos que se pueden activar o desactivar para configurar las consultas.
+</details>
 
-Existen tres tipos de consultas que pueden realizarse:
+<details>
+  <summary><strong>Consulta por objeto prioritario</strong></summary>
 
-- Consulta Tipo 1: Realice una consulta filtrando solo por el Environment Type. Seleccione el tipo de entorno y presione el botón "Make Query" para iniciar la búsqueda.
+  Permite seleccionar un objeto prioritario y ordenar los resultados según su número de apariciones.
 
-![1_1_SubirVideo](Images/5_1_ConsultaTIPO1.png)
+  ![Consulta por objeto prioritario](Images/5_3_ConsultaTIPO3.png)
 
-- Consulta Tipo 2: Realice una consulta seleccionando objetos y sus características detectadas en Objects Detected. Puede escoger entre:
-  - Solo el objeto.
-  - Objeto y color.
-  - Objeto, color y proximidad.
+</details>
 
-Luego, presione el botón "Make Query".
+Después de configurar los criterios, selecciona **Make Query**.
 
-![1_1_SubirVideo](Images/5_2_ConsultaTIPO2.png)
+![Envío de una consulta](Images/5_4_SendQuery.png)
 
-- Consulta Tipo 3: Realice una consulta priorizando un objeto específico. Para ello, seleccione el Objeto y haga clic en el botón "Priority Object". Esta consulta buscará el objeto seleccionando aquellos que aparezcan con mayor frecuencia, otorgándoles prioridad en los resultados.
+### 5. Consultar los resultados
 
-![1_1_SubirVideo](Images/5_3_ConsultaTIPO3.png)
+La sección **Search Results** presenta los videos que coinciden con los criterios de búsqueda proporcionados.
 
-- Después de configurar la consulta, presione el botón "Make Query" para ejecutarla.
-
-![1_1_SubirVideo](Images/5_4_SendQuery.png)
-
-### 6. Resultados de la Consulta
-
-Una vez realizada la consulta, los resultados se mostrarán en la sección "Search Results". Aquí se presentarán los videos que coinciden con los criterios de búsqueda especificados.
-
-![1_1_SubirVideo](Images/6_1_ResultadConsulta.png)
-
+Los datos mostrados en las capturas de este README son sintéticos o históricos, según la sección correspondiente.
 
 ## Arquitectura
 
+El proyecto utiliza una arquitectura que separa la interfaz web, el procesamiento de video, la API REST y la infraestructura de almacenamiento distribuido.
+
+### Arquitectura general
+
 ```mermaid
-flowchart LR
-    U[Navegador: React 127.0.0.1:3000] --> B[Backend Express 127.0.0.1:5000]
-    B --> S[Analisis: movimiento, YOLO y LLM]
-    S --> D[(Resultados locales)]
-    B -->|HTTPS o tunel SSH| A[API FastAPI en el nodo maestro]
-    A --> H[(Hive sobre HDFS)]
+flowchart TD
+    User["Usuario"]
+    Frontend["Frontend React / Vite"]
+    Backend["Backend Express"]
+    Analysis["Motor de análisis de video"]
+    Motion["Detección de movimiento"]
+    YOLO["YOLOv8"]
+    LLM["OpenAI API"]
+    Local[("Resultados locales")]
+    API["API REST FastAPI"]
+    Hive["Apache Hive"]
+    HDFS[("Hadoop HDFS")]
+    EMR["Amazon EMR"]
+
+    User --> Frontend
+    Frontend --> Backend
+
+    Backend --> Analysis
+    Analysis --> Motion
+    Analysis --> YOLO
+    Analysis --> LLM
+    Analysis --> Local
+
+    Backend -->|"HTTPS o túnel SSH"| API
+
+    API --> Hive
+    Hive --> HDFS
+
+    EMR -.-> Hive
+    EMR -.-> HDFS
 ```
 
-1. Los videos subidos desde el navegador se procesan en el backend: se buscan los segundos con mas
-   movimiento, YOLO detecta objetos y un LLM describe el escenario.
-2. Las consultas viajan a la API del cluster, que las ejecuta en Hive.
-3. Hay tres tipos de consulta: por escenario; por objeto (con color y proximidad opcionales); y por
-   prioridad, ordenada por numero de apariciones.
+### Componentes principales
 
-![Formato de las consultas](Images/miro3.png)
-
-Los datos no se cargan solos en Hive: los generadores de `AI_cluster/` producen los CSV que se suben al cluster.
-
-## Seguridad y limites
-
-| Control | Valor |
+| Componente | Responsabilidad |
 | --- | --- |
-| Video por subida | un archivo `.mp4`, `.mov` o `.avi`, 100 MB (`MAX_UPLOAD_MB`), nombre generado por el servidor |
-| Videos almacenados | 20 (`MAX_STORED_VIDEOS`) |
-| Subidas y escaneos simultaneos | 2 subidas, 1 escaneo, con maximo de 600 s |
-| API | cuerpo de 4 KB, 4 consultas simultaneas, 1000 filas |
-| Consultas | parametros de PyHive y listas de valores permitidos |
+| Frontend React | Carga de videos, visualización de información y configuración de consultas. |
+| Backend Express | Gestión de archivos, ejecución del análisis y comunicación con la API. |
+| Motor de análisis | Procesamiento de video, detección de movimiento y extracción de características. |
+| YOLOv8 | Detección de objetos. |
+| OpenAI API | Generación de descripciones del escenario. |
+| FastAPI | Validación y ejecución de consultas sobre Hive. |
+| Apache Hive | Consulta de información estructurada. |
+| HDFS | Almacenamiento distribuido de datos. |
+| Amazon EMR | Infraestructura para los servicios de Big Data. |
 
-Riesgos pendientes:
+### Flujo de procesamiento
 
-- El navegador puede no reproducir la vista previa de algunos `.avi` y `.mov`, segun su codec.
-- El backend web no tiene usuarios ni contrasenas: cualquier programa de tu equipo puede usarlo.
-- La conexion a Hive no tiene tiempo maximo propio; una consulta colgada ocupa uno de los 4 cupos.
-- La conexion a Hive no usa TLS ni contrasena: mantenla dentro del nodo maestro.
-- `Pillow 13.0.0` (dependencia de Ultralytics) tiene el aviso CVE-2026-137940 sin version corregida:
-  `ImageMath` puede cerrar el proceso al dividir imagenes manipuladas. Este proyecto no usa `ImageMath`.
-- Solo se fijan las dependencias directas de Python; las indirectas pueden cambiar entre instalaciones.
+```mermaid
+flowchart TD
+    A["Video de entrada"]
+    B["Carga y validación"]
+    C["Análisis de movimiento"]
+    D["Detección de objetos"]
+    E["Extracción de atributos"]
+    F["Descripción del entorno"]
+    G["Resultados estructurados"]
+    H["Visualización en la plataforma"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    C --> F
+    E --> G
+    F --> G
+    G --> H
+```
+
+Los resultados del análisis se mantienen localmente.
+
+Los scripts de `AI_cluster/` generan los archivos CSV destinados a su posterior transferencia y carga en Hive.
+
+### Arquitectura de consultas
+
+```mermaid
+flowchart LR
+    A["Plataforma web"]
+    B["Backend Express"]
+    C["API FastAPI"]
+    D["Validación de parámetros"]
+    E["Apache Hive"]
+    F["Resultados"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> C
+```
+
+El sistema contempla consultas por entorno, por objetos y atributos, y por prioridad de objetos.
+
+<p align="center">
+  <img src="Images/miro3.png" alt="Formato de las consultas y respuestas" width="100%">
+</p>
+
+## Estructura del proyecto
+
+```text
+Surveillance-IA-Distributed/
+│
+├── AI_cluster/
+│   ├── Scripts de detección de objetos
+│   ├── Análisis de movimiento
+│   ├── Integración con modelos de lenguaje
+│   └── Generadores de CSV y SQL
+│
+├── API_cluster/
+│   ├── main.py
+│   ├── app/
+│   ├── start.sh
+│   ├── requirements.txt
+│   └── requirements-dev.txt
+│
+├── data_cluster/
+│   ├── data_sd/
+│   ├── querys.sql
+│   └── deploy_hive.py
+│
+├── web_platform/
+│   ├── src/
+│   └── backend/
+│       └── python/
+│
+├── tests/
+│   └── Pruebas automatizadas
+│
+└── Images/
+    ├── logo.svg
+    ├── Capturas actuales
+    └── originals/
+        └── Capturas históricas
+```
+
+Las descripciones del árbol representan las responsabilidades de los directorios, no necesariamente nombres de archivos individuales.
+
+## Pruebas
+
+El proyecto incluye pruebas automatizadas de Python y JavaScript, además de pruebas de regresión relacionadas con los cargadores maliciosos retirados.
+
+Las pruebas utilizan servicios simulados y no realizan conexiones hacia los servicios externos reales.
+
+### Pruebas de Python
+
+Desde la carpeta raíz:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r API_cluster/requirements-dev.txt
+python -m pytest tests
+```
+
+### Instalación de dependencias frontend y backend
+
+```bash
+cd web_platform
+npm ci --ignore-scripts
+```
+
+### Análisis estático
+
+```bash
+npm run lint
+```
+
+### Pruebas del backend
+
+```bash
+npm run test:server
+```
+
+### Pruebas de la plataforma web
+
+```bash
+npm test
+```
+
+### Compilación
+
+```bash
+npm run build
+```
+
+### Pruebas del procesamiento de video
+
+El archivo:
+
+```text
+tests/test_video_pipeline.py
+```
+
+ejecuta el procesamiento de un video sintético utilizando YOLO y OpenAI simulados.
+
+Esta prueba se omite cuando las dependencias necesarias para el análisis de video no están instaladas.
+
+### Estado de verificación
+
+| Componente | Alcance documentado |
+| --- | --- |
+| Pruebas de la API | Servicios y respuestas simuladas. |
+| Pruebas del backend | Ejecución local y simulada. |
+| Pruebas del procesamiento de video | Videos y detecciones sintéticas. |
+| Amazon EMR | No validado en la versión actual. |
+| Apache Hive real | No validado en la versión actual. |
+| OpenAI real | No validado en la versión actual. |
+| YOLO real | No validado en la versión actual. |
+| API remota | No validada en la versión actual. |
+
+La ejecución satisfactoria de las pruebas automatizadas no demuestra que el sistema completo funcione correctamente contra servicios reales.
+
+## Seguridad y límites
+
+### Controles de procesamiento
+
+| Control | Valor documentado |
+| --- | --- |
+| Formatos de video | `.mp4`, `.mov`, `.avi` |
+| Archivos por subida | 1 |
+| Tamaño máximo por video | 100 MB |
+| Variable de tamaño máximo | `MAX_UPLOAD_MB` |
+| Videos almacenados | 20 |
+| Variable de almacenamiento | `MAX_STORED_VIDEOS` |
+| Subidas simultáneas | 2 |
+| Escaneos simultáneos | 1 |
+| Tiempo máximo de escaneo | 600 segundos |
+| Tamaño máximo del cuerpo de la API | 4 KB |
+| Consultas simultáneas | 4 |
+| Máximo de filas devueltas | 1000 |
+
+Los archivos cargados utilizan nombres generados por el servidor.
+
+Las consultas utilizan parámetros de PyHive y listas de valores permitidos.
+
+### Seguridad de red
+
+| Servicio | Configuración documentada |
+| --- | --- |
+| Frontend React | `127.0.0.1:3000` |
+| Backend Express | `127.0.0.1:5000` |
+| API FastAPI | `127.0.0.1:1234` por defecto |
+| Hive | Mantener dentro del nodo maestro. |
+
+La conexión a Hive no utiliza TLS ni contraseña.
+
+El backend Express no dispone de un sistema de autenticación de usuarios. Otros programas ejecutados en el mismo equipo pueden acceder al servicio local.
+
+Por estas razones, el sistema no debe considerarse una plataforma pública multiusuario lista para producción.
+
+### Gestión de credenciales
+
+- No incluir claves API, claves SSH o credenciales de AWS en el repositorio.
+- Mantener las credenciales fuera del frontend.
+- No publicar archivos `.env` con valores reales.
+- Utilizar únicamente credenciales autorizadas para acceder a los servicios correspondientes.
+
+### Privacidad de los videos
+
+El procesamiento puede involucrar imágenes de personas, vehículos y otros elementos presentes en los videos.
+
+El análisis mediante OpenAI envía un fotograma al proveedor externo.
+
+Antes de procesar videos reales:
+
+- Comprueba que dispones de autorización para utilizar el material.
+- Revisa los requisitos de privacidad aplicables.
+- Restringe el acceso a videos y resultados.
+- Evita publicar imágenes o información personal sin autorización.
+- Define criterios adecuados de conservación de los datos.
+
+### Limitaciones conocidas
+
+- Algunos archivos `.avi` y `.mov` pueden no reproducirse en el navegador debido a sus códecs.
+- El backend web no dispone de autenticación individual.
+- La conexión a Hive no tiene un tiempo máximo de ejecución propio.
+- Una consulta bloqueada puede ocupar uno de los cuatro cupos disponibles.
+- No se ha validado nuevamente el despliegue contra servicios reales.
+- Las dependencias indirectas de Python no están completamente fijadas y pueden variar entre instalaciones.
+- La transferencia y carga de los datos en Hive requieren operaciones explícitas.
+
+### Aviso sobre dependencias
+
+El estado de seguridad documentado en la revisión original incluye un aviso para `Pillow 13.0.0`, dependencia de Ultralytics, identificado como `CVE-2026-137940`.
+
+El aviso descrito afecta a operaciones de `ImageMath` con imágenes manipuladas. El proyecto no utiliza directamente `ImageMath`.
+
+La disponibilidad de una versión corregida y la vigencia del aviso deben comprobarse antes de una distribución o despliegue real.
 
 ## Datos de ejemplo
 
-Los archivos de `data_cluster/data_sd/` son **sinteticos** y solo muestran el formato. El proyecto original
-uso videos de un conjunto de datos de terceros cuyo acuerdo de uso no permite redistribuirlo, por eso no se
-incluyen videos, fotogramas ni resultados derivados.
+Los archivos disponibles en:
 
-## Estado de las pruebas
-
-Pruebas automaticas sin red hacia servicios externos, con Hive, la API y el proceso de analisis simulados.
-Que pasen **no** demuestra que el sistema funcione contra servicios reales.
-
-```bash
-python -m venv .venv && . .venv/bin/activate
-pip install -r API_cluster/requirements-dev.txt
-python -m pytest tests
-cd web_platform && npm ci --ignore-scripts
-npm run lint && npm run test:server && npm test && npm run build
+```text
+data_cluster/data_sd/
 ```
 
-`tests/test_video_pipeline.py` ejecuta el analisis con un video sintetico y YOLO y OpenAI simulados; se
-omite si no estan instaladas las dependencias de video.
+contienen exclusivamente datos sintéticos destinados a demostrar el formato de la información.
 
-En esta ronda **no** se validaron AWS EMR, un Hive real, OpenAI, la API remota ni el analisis de video con
-el modelo YOLO real.
+El conjunto de videos utilizado en el proyecto académico original pertenece a terceros y está sujeto a condiciones que no permiten su redistribución.
 
-## Contribuidores, autoria y licencia
+Por ese motivo, el repositorio no incluye:
 
-Proyecto de equipo del curso de Big Data. Repositorio original:
-[angel452/Surveillance-IA-distributed](https://github.com/angel452/Surveillance-IA-distributed).
+- Videos originales del conjunto de datos.
+- Fotogramas originales.
+- Resultados derivados de ese conjunto de datos.
 
-- [Brigham-CG](https://github.com/Brigham-CG)
-- [angel452](https://github.com/angel452)
-- [Gabriel-Manchego](https://github.com/Gabriel-Manchego)
-- [HarryLexvb](https://github.com/HarryLexvb)
+Las capturas de la versión reconstruida utilizan información sintética.
 
-El repositorio no declara una licencia: los derechos siguen siendo de sus autores y no se concede permiso
-de reutilizacion.
+## Tutorial histórico
 
+Esta sección conserva el recorrido visual del proyecto académico original.
 
-## Tutorial original: recorrido de las capturas
+Las capturas históricas se encuentran en:
 
-Estas imágenes conservan el tutorial visual del proyecto original. Las capturas nuevas siguen en `Images/`; las originales están en `Images/originals/` para poder comparar ambas versiones. Las capturas históricas muestran el flujo y la configuración de aquella versión, así que usa las instrucciones de instalación y seguridad anteriores para ejecutar el código actual.
+```text
+Images/originals/
+```
 
-### 1. Preparar el clúster de Amazon EMR
+Estas imágenes documentan el diseño y funcionamiento de aquella versión. No deben utilizarse como instrucciones de instalación o seguridad de la versión actual.
 
-Primero se elegían el nombre del clúster y las aplicaciones Hadoop/Hive. Después se definían los grupos de instancias y, por último, los roles de servicio e instancia que permiten a EMR acceder a recursos de AWS.
+<details>
+  <summary><strong>1. Configuración del clúster Amazon EMR</strong></summary>
 
-![Selección del nombre y las aplicaciones de EMR](Images/originals/NameApplications.png)
+  ### Aplicaciones del clúster
 
-![Configuración de los grupos de instancias](Images/originals/Clusterconfiguration.png)
+  ![Selección histórica de aplicaciones EMR](Images/originals/NameApplications.png)
 
-![Selección de roles IAM para EMR](Images/originals/IdentityAccessManagement.png)
+  ### Configuración de instancias
 
-### 2. Iniciar la API y comprobar Hive
+  ![Configuración histórica del clúster](Images/originals/Clusterconfiguration.png)
 
-La captura de terminal muestra el arranque de Uvicorn y la disponibilidad de la API. **Es una captura histórica**: ahí aparece `0.0.0.0:1234`; la configuración actual se documenta arriba y usa `127.0.0.1` por defecto. No abras el puerto de Hive ni el de la API a Internet.
+  ### Roles IAM
 
-![Arranque histórico de la API desde la terminal](Images/originals/api_run.png)
+  ![Configuración histórica de roles IAM](Images/originals/IdentityAccessManagement.png)
 
-La siguiente captura muestra una consulta `SELECT` ejecutada desde Hive y las filas devueltas por la tabla `objects`.
+</details>
 
-![Consulta histórica de ejemplo en Hive](Images/originals/hive.png)
+<details>
+  <summary><strong>2. Ejecución de la API y consultas Hive</strong></summary>
 
-### 3. Cargar un video
+  La versión original mostraba la API escuchando en `0.0.0.0:1234`.
 
-En la interfaz se selecciona el archivo con **Upload Video**. La segunda captura muestra la confirmación de carga y la tercera, el video en la lista de elementos disponibles para analizar.
+  Esta configuración histórica no corresponde a la configuración segura actual, que utiliza `127.0.0.1` por defecto.
 
-![Pantalla para seleccionar un video](Images/originals/1_1_SubirVideo.png)
+  ![Arranque histórico de Uvicorn](Images/originals/api_run.png)
 
-![Confirmación de carga completada](Images/originals/1_2_SubidaExitoas.png)
+  ![Consulta histórica en Apache Hive](Images/originals/hive.png)
 
-![Video disponible en la plataforma](Images/originals/1_3_VideoEnSistema.png)
+</details>
 
-### 4. Ejecutar el escaneo
+<details>
+  <summary><strong>3. Carga de videos</strong></summary>
 
-Se inicia el análisis con **Scan Videos**. La interfaz indica que el trabajo está en curso y, al terminar, muestra la confirmación de finalización.
+  ![Selección de un video](Images/originals/1_1_SubirVideo.png)
 
-![Botón para iniciar el escaneo](Images/originals/2_1_BotonScan.png)
+  ![Confirmación histórica de carga](Images/originals/1_2_SubidaExitoas.png)
 
-![Escaneo en progreso](Images/originals/2_2_Escaneando.png)
+  ![Video disponible en la plataforma](Images/originals/1_3_VideoEnSistema.png)
 
-![Confirmación histórica de escaneo finalizado](Images/originals/2_3_EscaneoExitoso.png)
+</details>
 
-### 5. Revisar detecciones y detalles
+<details>
+  <summary><strong>4. Análisis y escaneo</strong></summary>
 
-Después del escaneo, la sección de resultados identifica los videos procesados. La tabla general presenta el entorno y los objetos detectados; al abrir el detalle se consulta la información asociada a un segundo del video.
+  ![Inicio del escaneo](Images/originals/2_1_BotonScan.png)
 
-![Resultados del escaneo](Images/originals/3_1_InformacionEscaneoIA.png)
+  ![Escaneo en progreso](Images/originals/2_2_Escaneando.png)
 
-![Fila del video en la tabla de solicitudes](Images/originals/3_1_InformacionEscaneoTabla.png)
+  ![Confirmación histórica de escaneo](Images/originals/2_3_EscaneoExitoso.png)
 
-![Vista general de la información detectada](Images/originals/4_1_InformacionTABLA.png)
+</details>
 
-![Detalle de los objetos detectados](Images/originals/4_2_InformacionTABLA.png)
+<details>
+  <summary><strong>5. Detecciones y visualización de resultados</strong></summary>
 
-### 6. Construir y enviar consultas
+  ![Resultados históricos del análisis](Images/originals/3_1_InformacionEscaneoIA.png)
 
-El tutorial original presenta tres formas de filtrar resultados: por tipo de entorno; por objeto y sus atributos; o dando prioridad a un objeto. Después se envía la selección con **Make Query**.
+  ![Información estructurada del video](Images/originals/3_1_InformacionEscaneoTabla.png)
 
-![Consulta filtrada por tipo de entorno](Images/originals/5_1_ConsultaTIPO1.png)
+  ![Tabla general de información](Images/originals/4_1_InformacionTABLA.png)
 
-![Consulta filtrada por objeto y atributos](Images/originals/5_2_ConsultaTIPO2.png)
+  ![Detalle de los objetos detectados](Images/originals/4_2_InformacionTABLA.png)
 
-![Consulta con un objeto prioritario](Images/originals/5_3_ConsultaTIPO3.png)
+</details>
 
-![Envío de la consulta](Images/originals/5_4_SendQuery.png)
+<details>
+  <summary><strong>6. Configuración y ejecución de consultas</strong></summary>
 
-### 7. Leer los resultados y los diagramas de diseño
+  ![Consulta histórica por entorno](Images/originals/5_1_ConsultaTIPO1.png)
 
-La interfaz lista los videos que coinciden con la consulta. Los diagramas originales complementan el tutorial: `miro1.png` resume la interacción entre frontend, backend, análisis y almacenamiento; `miro2.png` ilustra el flujo de extracción y etiquetado; `miro3.png` muestra el formato de las consultas y respuestas.
+  ![Consulta histórica por objetos](Images/originals/5_2_ConsultaTIPO2.png)
 
-![Resultados de la consulta](Images/originals/6_1_ResultadConsulta.png)
+  ![Consulta histórica por objeto prioritario](Images/originals/5_3_ConsultaTIPO3.png)
 
-![Diagrama original de componentes y flujo](Images/originals/miro1.png)
+  ![Envío histórico de consulta](Images/originals/5_4_SendQuery.png)
 
-![Diagrama original del análisis de video](Images/originals/miro2.png)
+</details>
 
-![Diagrama original del formato de consultas](Images/originals/miro3.png)
+<details>
+  <summary><strong>7. Resultados históricos</strong></summary>
 
-El logo original también se conserva como referencia visual; la interfaz actual usa el SVG de `Images/logo.svg`.
+  ![Resultados históricos de una consulta](Images/originals/6_1_ResultadConsulta.png)
 
-![Logo original del proyecto](Images/originals/logo.jpg)
+</details>
+
+<details>
+  <summary><strong>8. Diagramas originales del proyecto</strong></summary>
+
+  ### Arquitectura general
+
+  ![Diagrama original de componentes](Images/originals/miro1.png)
+
+  ### Procesamiento del video
+
+  ![Diagrama original del análisis de video](Images/originals/miro2.png)
+
+  ### Formato de las consultas
+
+  ![Diagrama original de consultas y respuestas](Images/originals/miro3.png)
+
+</details>
+
+<details>
+  <summary><strong>9. Logo original</strong></summary>
+
+  <p align="center">
+    <img src="Images/originals/logo.jpg" alt="Logo histórico del proyecto" width="300">
+  </p>
+
+</details>
+
+## Contribuidores
+
+Este proyecto fue desarrollado en equipo como parte del curso de Big Data.
+
+| Integrante | GitHub |
+| --- | --- |
+| Brigham | [@Brigham-CG](https://github.com/Brigham-CG) |
+| Angel | [@angel452](https://github.com/angel452) |
+| Gabriel Manchego | [@Gabriel-Manchego](https://github.com/Gabriel-Manchego) |
+| Harold Alejandro Villanueva Borda | [@HarryLexvb](https://github.com/HarryLexvb) |
+
+### Repositorio original
+
+[angel452/Surveillance-IA-distributed](https://github.com/angel452/Surveillance-IA-distributed)
+
+El presente repositorio reconoce la autoría colectiva del proyecto académico original.
+
+## Licencia
+
+El repositorio original no declara una licencia de software.
+
+Los derechos sobre el código original corresponden a sus respectivos autores. No se concede mediante este README una autorización adicional para su reutilización o redistribución.
+
+Las bibliotecas, modelos y demás componentes de terceros conservan sus respectivas licencias.
+
+Ultralytics YOLO se encuentra sujeto a sus correspondientes condiciones de licencia, incluida la licencia AGPL-3.0 indicada en la documentación original.
