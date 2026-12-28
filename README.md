@@ -290,35 +290,86 @@ El repositorio no declara una licencia: los derechos siguen siendo de sus autore
 de reutilizacion.
 
 
-## Capturas e imágenes originales preservadas
+## Tutorial original: recorrido de las capturas
 
-Conservé las imágenes originales del proyecto junto a las capturas actualizadas. La captura original de arranque de la API desde terminal está aquí:
+Estas imágenes conservan el tutorial visual del proyecto original. Las capturas nuevas siguen en `Images/`; las originales están en `Images/originals/` para poder comparar ambas versiones. Las capturas históricas muestran el flujo y la configuración de aquella versión, así que usa las instrucciones de instalación y seguridad anteriores para ejecutar el código actual.
 
-![Original API terminal startup](Images/originals/api_run.png)
+### 1. Preparar el clúster de Amazon EMR
 
-Archivos originales:
+Primero se elegían el nombre del clúster y las aplicaciones Hadoop/Hive. Después se definían los grupos de instancias y, por último, los roles de servicio e instancia que permiten a EMR acceder a recursos de AWS.
 
-- [`1_1_SubirVideo.png`](Images/originals/1_1_SubirVideo.png)
-- [`1_2_SubidaExitoas.png`](Images/originals/1_2_SubidaExitoas.png)
-- [`1_3_VideoEnSistema.png`](Images/originals/1_3_VideoEnSistema.png)
-- [`2_1_BotonScan.png`](Images/originals/2_1_BotonScan.png)
-- [`2_2_Escaneando.png`](Images/originals/2_2_Escaneando.png)
-- [`2_3_EscaneoExitoso.png`](Images/originals/2_3_EscaneoExitoso.png)
-- [`3_1_InformacionEscaneoIA.png`](Images/originals/3_1_InformacionEscaneoIA.png)
-- [`3_1_InformacionEscaneoTabla.png`](Images/originals/3_1_InformacionEscaneoTabla.png)
-- [`4_1_InformacionTABLA.png`](Images/originals/4_1_InformacionTABLA.png)
-- [`4_2_InformacionTABLA.png`](Images/originals/4_2_InformacionTABLA.png)
-- [`5_1_ConsultaTIPO1.png`](Images/originals/5_1_ConsultaTIPO1.png)
-- [`5_2_ConsultaTIPO2.png`](Images/originals/5_2_ConsultaTIPO2.png)
-- [`5_3_ConsultaTIPO3.png`](Images/originals/5_3_ConsultaTIPO3.png)
-- [`5_4_SendQuery.png`](Images/originals/5_4_SendQuery.png)
-- [`6_1_ResultadConsulta.png`](Images/originals/6_1_ResultadConsulta.png)
-- [`api_run.png`](Images/originals/api_run.png)
-- [`Clusterconfiguration.png`](Images/originals/Clusterconfiguration.png)
-- [`hive.png`](Images/originals/hive.png)
-- [`IdentityAccessManagement.png`](Images/originals/IdentityAccessManagement.png)
-- [`logo.jpg`](Images/originals/logo.jpg)
-- [`miro1.png`](Images/originals/miro1.png)
-- [`miro2.png`](Images/originals/miro2.png)
-- [`miro3.png`](Images/originals/miro3.png)
-- [`NameApplications.png`](Images/originals/NameApplications.png)
+![Selección del nombre y las aplicaciones de EMR](Images/originals/NameApplications.png)
+
+![Configuración de los grupos de instancias](Images/originals/Clusterconfiguration.png)
+
+![Selección de roles IAM para EMR](Images/originals/IdentityAccessManagement.png)
+
+### 2. Iniciar la API y comprobar Hive
+
+La captura de terminal muestra el arranque de Uvicorn y la disponibilidad de la API. **Es una captura histórica**: ahí aparece `0.0.0.0:1234`; la configuración actual se documenta arriba y usa `127.0.0.1` por defecto. No abras el puerto de Hive ni el de la API a Internet.
+
+![Arranque histórico de la API desde la terminal](Images/originals/api_run.png)
+
+La siguiente captura muestra una consulta `SELECT` ejecutada desde Hive y las filas devueltas por la tabla `objects`.
+
+![Consulta histórica de ejemplo en Hive](Images/originals/hive.png)
+
+### 3. Cargar un video
+
+En la interfaz se selecciona el archivo con **Upload Video**. La segunda captura muestra la confirmación de carga y la tercera, el video en la lista de elementos disponibles para analizar.
+
+![Pantalla para seleccionar un video](Images/originals/1_1_SubirVideo.png)
+
+![Confirmación de carga completada](Images/originals/1_2_SubidaExitoas.png)
+
+![Video disponible en la plataforma](Images/originals/1_3_VideoEnSistema.png)
+
+### 4. Ejecutar el escaneo
+
+Se inicia el análisis con **Scan Videos**. La interfaz indica que el trabajo está en curso y, al terminar, muestra la confirmación de finalización.
+
+![Botón para iniciar el escaneo](Images/originals/2_1_BotonScan.png)
+
+![Escaneo en progreso](Images/originals/2_2_Escaneando.png)
+
+![Confirmación histórica de escaneo finalizado](Images/originals/2_3_EscaneoExitoso.png)
+
+### 5. Revisar detecciones y detalles
+
+Después del escaneo, la sección de resultados identifica los videos procesados. La tabla general presenta el entorno y los objetos detectados; al abrir el detalle se consulta la información asociada a un segundo del video.
+
+![Resultados del escaneo](Images/originals/3_1_InformacionEscaneoIA.png)
+
+![Fila del video en la tabla de solicitudes](Images/originals/3_1_InformacionEscaneoTabla.png)
+
+![Vista general de la información detectada](Images/originals/4_1_InformacionTABLA.png)
+
+![Detalle de los objetos detectados](Images/originals/4_2_InformacionTABLA.png)
+
+### 6. Construir y enviar consultas
+
+El tutorial original presenta tres formas de filtrar resultados: por tipo de entorno; por objeto y sus atributos; o dando prioridad a un objeto. Después se envía la selección con **Make Query**.
+
+![Consulta filtrada por tipo de entorno](Images/originals/5_1_ConsultaTIPO1.png)
+
+![Consulta filtrada por objeto y atributos](Images/originals/5_2_ConsultaTIPO2.png)
+
+![Consulta con un objeto prioritario](Images/originals/5_3_ConsultaTIPO3.png)
+
+![Envío de la consulta](Images/originals/5_4_SendQuery.png)
+
+### 7. Leer los resultados y los diagramas de diseño
+
+La interfaz lista los videos que coinciden con la consulta. Los diagramas originales complementan el tutorial: `miro1.png` resume la interacción entre frontend, backend, análisis y almacenamiento; `miro2.png` ilustra el flujo de extracción y etiquetado; `miro3.png` muestra el formato de las consultas y respuestas.
+
+![Resultados de la consulta](Images/originals/6_1_ResultadConsulta.png)
+
+![Diagrama original de componentes y flujo](Images/originals/miro1.png)
+
+![Diagrama original del análisis de video](Images/originals/miro2.png)
+
+![Diagrama original del formato de consultas](Images/originals/miro3.png)
+
+El logo original también se conserva como referencia visual; la interfaz actual usa el SVG de `Images/logo.svg`.
+
+![Logo original del proyecto](Images/originals/logo.jpg)
