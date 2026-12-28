@@ -1,0 +1,5 @@
+object_name,video_name,x1,y1,x2,y2,rgb_color,proximity,sec
+person,synthetic_demo_1,100,200,160,380,black,middle,8
+umbrella,synthetic_demo_1,90,150,190,210,gray,near,8
+car,synthetic_demo_2,300,250,520,390,white,far,12
+bicycle,synthetic_demo_2,40,300,120,370,red,near,21

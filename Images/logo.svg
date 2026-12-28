@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="Surveillance AI Distributed">
+  <rect width="960" height="300" rx="16" fill="#111827"/>
+  <g stroke="#38bdf8" stroke-width="3" fill="none">
+    <path d="M480 100 H250 M480 100 H710"/>
+    <circle cx="480" cy="100" r="52" fill="#111827"/>
+    <circle cx="250" cy="100" r="30" fill="#111827"/>
+    <circle cx="710" cy="100" r="30" fill="#111827"/>
+  </g>
+  <g fill="#34d399">
+    <circle cx="480" cy="100" r="20"/>
+    <circle cx="250" cy="100" r="11"/>
+    <circle cx="710" cy="100" r="11"/>
+  </g>
+  <g fill="#f9fafb" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="480" y="215" font-size="44" font-weight="bold">Surveillance AI Distributed</text>
+    <text x="480" y="260" font-size="22" fill="#9ca3af">YOLO + Hive + API REST</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+
+# Dependencias y compilados
+node_modules/
+.venv/
+venv/
+iaDistributed-env/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+coverage/
+
+# Datos de videovigilancia, resultados y modelos
+web_platform/backend/uploads/
+web_platform/backend/detections/
+AI_cluster/detections/
+*.mp4
+*.avi
+*.mov
+*.pt
+*.log
+
+.DS_Store
