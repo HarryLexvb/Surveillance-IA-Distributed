@@ -288,3 +288,37 @@ Proyecto de equipo del curso de Big Data. Repositorio original:
 
 El repositorio no declara una licencia: los derechos siguen siendo de sus autores y no se concede permiso
 de reutilizacion.
+
+
+## Capturas e imágenes originales preservadas
+
+Conservé las imágenes originales del proyecto junto a las capturas actualizadas. La captura original de arranque de la API desde terminal está aquí:
+
+![Original API terminal startup](Images/originals/api_run.png)
+
+Archivos originales:
+
+- [`1_1_SubirVideo.png`](Images/originals/1_1_SubirVideo.png)
+- [`1_2_SubidaExitoas.png`](Images/originals/1_2_SubidaExitoas.png)
+- [`1_3_VideoEnSistema.png`](Images/originals/1_3_VideoEnSistema.png)
+- [`2_1_BotonScan.png`](Images/originals/2_1_BotonScan.png)
+- [`2_2_Escaneando.png`](Images/originals/2_2_Escaneando.png)
+- [`2_3_EscaneoExitoso.png`](Images/originals/2_3_EscaneoExitoso.png)
+- [`3_1_InformacionEscaneoIA.png`](Images/originals/3_1_InformacionEscaneoIA.png)
+- [`3_1_InformacionEscaneoTabla.png`](Images/originals/3_1_InformacionEscaneoTabla.png)
+- [`4_1_InformacionTABLA.png`](Images/originals/4_1_InformacionTABLA.png)
+- [`4_2_InformacionTABLA.png`](Images/originals/4_2_InformacionTABLA.png)
+- [`5_1_ConsultaTIPO1.png`](Images/originals/5_1_ConsultaTIPO1.png)
+- [`5_2_ConsultaTIPO2.png`](Images/originals/5_2_ConsultaTIPO2.png)
+- [`5_3_ConsultaTIPO3.png`](Images/originals/5_3_ConsultaTIPO3.png)
+- [`5_4_SendQuery.png`](Images/originals/5_4_SendQuery.png)
+- [`6_1_ResultadConsulta.png`](Images/originals/6_1_ResultadConsulta.png)
+- [`api_run.png`](Images/originals/api_run.png)
+- [`Clusterconfiguration.png`](Images/originals/Clusterconfiguration.png)
+- [`hive.png`](Images/originals/hive.png)
+- [`IdentityAccessManagement.png`](Images/originals/IdentityAccessManagement.png)
+- [`logo.jpg`](Images/originals/logo.jpg)
+- [`miro1.png`](Images/originals/miro1.png)
+- [`miro2.png`](Images/originals/miro2.png)
+- [`miro3.png`](Images/originals/miro3.png)
+- [`NameApplications.png`](Images/originals/NameApplications.png)
